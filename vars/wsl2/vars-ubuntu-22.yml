@@ -34,6 +34,8 @@ distro_default_wsl_config_winconfig:
     firewall: "true"
     networkingMode: "mirrored"
   experimental:
-    autoMemoryReclaim: dropCache
+    # gradual: reclaim idle memory slowly, preserving file caches
+    # (dropCache dumps them instantly and is reported to hang native dockerd)
+    autoMemoryReclaim: "gradual"
     sparseVhd: "false"
     # vmIdleTimeout: 300000

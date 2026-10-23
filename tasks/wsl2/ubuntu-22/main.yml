@@ -22,6 +22,18 @@
   loop: "{{ wsl_config_users }}"
   tags: wsl-win-integration
 
+# Target of XDG_CACHE_HOME (see wsl-environment role): user caches such as
+# coursier or pip land here, on the ext4 file system, instead of /mnt/c.
+- name: "Set user XDG cache directory"
+  ansible.builtin.file:
+    dest: "/var/cache/{{ item.username }}/.cache"
+    state: directory
+    owner: "{{ item.username }}"
+    group: "{{ item.username }}"
+    mode: "0755"
+  loop: "{{ wsl_config_users }}"
+  tags: wsl-win-integration
+
 - name: "Fix WSL2 Windows Binary Interop"
   ansible.builtin.include_tasks: bin-interop.yml
   tags: wsl-win-integration

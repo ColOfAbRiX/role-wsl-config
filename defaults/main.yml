@@ -20,7 +20,7 @@ default_wsl_config_wsl_conf:
     # Mount point under which Windows drives will be available
     # root: "/mnt/"
     # Comma-separated list of DrvFs-specific options (uid, gid, umask, fmask, dmask, metadata, case)
-    options: "metadata,umask=22,fmask=11"
+    options: "metadata,umask=022,fmask=111"
   # Network Settings - Control DNS and hosts file generation
   network:
     # Automatically generate /etc/hosts (true/false)

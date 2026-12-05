@@ -1,4 +1,17 @@
 ---
+- name: "Create systemd drop-in directories"
+  become: true
+  ansible.builtin.file:
+    path: "/etc/systemd/system/{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - systemd-binfmt.service.d
+    - binfmt-support.service.d
+  tags: wsl-win-integration
+
 - name: "Mask the WSL-provided systemd skip-condition"
   become: true
   ansible.builtin.file:

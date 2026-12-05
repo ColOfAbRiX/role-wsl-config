@@ -80,3 +80,12 @@
     mode: "0644"
   loop: "{{ wsl_config_users }}"
   tags: wsl-win-integration
+
+- name: "Set sysctl tuning"
+  ansible.builtin.copy:
+    src: "sysctl.d/99-wsl.conf"
+    dest: "/etc/sysctl.d/99-wsl.conf"
+    owner: root
+    group: root
+    mode: "0644"
+  tags: wsl-win-integration

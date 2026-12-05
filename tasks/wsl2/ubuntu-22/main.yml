@@ -51,6 +51,10 @@
   ansible.builtin.include_tasks: host-ip-advertiser.yml
   tags: wsl-win-integration
 
+- name: "Gather service facts"
+  ansible.builtin.service_facts:
+  tags: wsl-win-integration
+
 - name: "Disable Unwanted Services"
   become: true
   ansible.builtin.systemd:
@@ -59,4 +63,5 @@
     state: stopped
     masked: false
   loop: "{{ wsl_config_nostart_services }}"
+  when: (item ~ '.service') in ansible_facts.services
   tags: wsl-win-integration

@@ -34,6 +34,6 @@ distro_default_wsl_config_winconfig:
     firewall: "true"
     networkingMode: "mirrored"
   experimental:
-    autoMemoryReclaim: "gradual"
-    sparseVhd: "false"
+    autoMemoryReclaim: "dropCache"
+    sparseVhd: "true"
     # vmIdleTimeout: 300000
